@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정보처리기사 실기 학습 허브</title>
+<style>
+  :root{--bg:#0f172a;--panel:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--brand:#38bdf8;--brand2:#818cf8;--ok:#34d399;--line:#334155;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.7;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px}
+  .wrap{max-width:760px;width:100%}
+  header{background:linear-gradient(135deg,#1e3a8a,#4f46e5);border-radius:20px;padding:40px 36px;text-align:center;margin-bottom:28px}
+  header h1{margin:0 0 10px;font-size:30px;color:#fff}
+  header p{margin:0;color:#dbeafe;font-size:15px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  a.card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 24px;transition:.2s;color:var(--ink)}
+  a.card:hover{border-color:var(--brand);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  a.card .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px;margin-bottom:12px}
+  .t1{background:#1e3a5f;color:#bae6fd}
+  .t2{background:#134e4a;color:#99f6e4}
+  a.card h2{margin:0 0 8px;font-size:20px;color:#fff}
+  a.card p{margin:0;color:var(--muted);font-size:14px}
+  a.card .go{margin-top:16px;color:var(--brand);font-weight:700;font-size:14px}
+  footer{text-align:center;margin-top:26px;color:var(--muted);font-size:13px}
+  .meta{display:flex;gap:18px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .meta span{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:13px}
+  .meta b{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎯 정보처리기사 실기 학습 허브</h1>
+    <p>4주 핵심 이론 · 단원별 문제 · 5개년 기출 복원 — 한 곳에서</p>
+    <div class="meta">
+      <span><b>11</b> 단원 이론</span>
+      <span><b>20</b> 모의고사</span>
+      <span><b>50</b> 기출 복원</span>
+      <span>합격 기준 <b>60점</b></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="theory.html">
+      <span class="tag t1">이론 + 문제</span>
+      <h2>핵심 이론서 &amp; 단원 문제</h2>
+      <p>5년 출제 트렌드 분석, 4주 학습 플랜, 전 영역 11단원 핵심 이론과 단원별 문제·상세 해설, 20문항 모의고사, 막판 치트시트.</p>
+      <div class="go">학습 시작 →</div>
+    </a>
+    <a class="card" href="past-exams.html">
+      <span class="tag t2">기출 복원</span>
+      <h2>5개년 기출 복원 문제집</h2>
+      <p>2021~2025 연도별 대표 출제 유형 50문항. 각 문항 정답 풀이와 <b>헷갈리는 오답 설명</b>까지 포함.</p>
+      <div class="go">문제 풀기 →</div>
+    </a>
+  </div>
+
+  <footer>
+    <p>정답은 각 페이지에서 ▶ 클릭으로 펼쳐보세요 · 학습용 자료</p>
+  </footer>
+</div>
+</body>
+</html>

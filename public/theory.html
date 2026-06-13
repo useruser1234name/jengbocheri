@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정보처리기사 실기 마스터 학습 패키지</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --panel2:#273449; --ink:#e2e8f0; --muted:#94a3b8;
+    --brand:#38bdf8; --brand2:#818cf8; --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+    --line:#334155; --code:#0b1220;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.7}
+  a{color:var(--brand)}
+  .layout{display:flex;min-height:100vh}
+  nav.side{width:280px;background:#0b1220;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 0;flex-shrink:0}
+  nav.side h1{font-size:16px;margin:0 18px 4px;color:#fff}
+  nav.side .sub{font-size:11px;color:var(--muted);margin:0 18px 14px}
+  nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 18px;font-size:13px;border-left:3px solid transparent}
+  nav.side a:hover{background:#111c30;color:var(--ink)}
+  nav.side a.group{color:var(--brand);font-weight:700;margin-top:10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  nav.side a.active{border-left-color:var(--brand);color:#fff;background:#111c30}
+  main{flex:1;max-width:980px;margin:0 auto;padding:34px 40px 120px}
+  header.hero{background:linear-gradient(135deg,#1e3a8a,#4f46e5);border-radius:18px;padding:34px 36px;margin-bottom:30px}
+  header.hero h1{margin:0 0 8px;font-size:30px;color:#fff}
+  header.hero p{margin:4px 0;color:#dbeafe}
+  section{margin-bottom:46px;scroll-margin-top:18px}
+  h2.sec{font-size:24px;border-bottom:3px solid var(--brand);padding-bottom:8px;color:#fff}
+  h3{color:var(--brand2);margin-top:30px;font-size:19px}
+  h4{color:var(--brand);margin:22px 0 6px;font-size:16px}
+  p{margin:9px 0}
+  ul,ol{margin:8px 0 8px 4px;padding-left:22px}
+  li{margin:5px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .tip{border-left:4px solid var(--ok);background:#0e2a22}
+  .warnbox{border-left:4px solid var(--warn);background:#2c2410}
+  .note{border-left:4px solid var(--brand);background:#0e2334}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:#fff}
+  tr:nth-child(even) td{background:#1a2536}
+  code{background:#11203a;color:#7dd3fc;padding:2px 6px;border-radius:5px;font-family:"Consolas",monospace;font-size:13px}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:15px 16px;overflow-x:auto;font-family:"Consolas",monospace;font-size:13.5px;line-height:1.55;color:#d6e2f5}
+  pre .cm{color:#64748b}
+  pre .kw{color:#c084fc}
+  pre .st{color:#86efac}
+  pre .nm{color:#fbbf24}
+  .pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;font-weight:700;vertical-align:middle}
+  .p-hi{background:#7f1d1d;color:#fecaca}
+  .p-mid{background:#78350f;color:#fde68a}
+  .p-low{background:#1e3a5f;color:#bae6fd}
+  .q{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brand2);border-radius:10px;padding:16px 18px;margin:16px 0}
+  .q .qno{font-weight:700;color:var(--brand);font-size:13px;letter-spacing:.03em}
+  details.ans{margin-top:12px;background:#0e1c2e;border:1px solid var(--line);border-radius:8px;padding:0 14px}
+  details.ans summary{cursor:pointer;padding:11px 0;font-weight:700;color:var(--ok);list-style:none}
+  details.ans summary::-webkit-details-marker{display:none}
+  details.ans summary::before{content:"▶ ";font-size:11px;color:var(--ok)}
+  details.ans[open] summary::before{content:"▼ "}
+  details.ans .body{padding:4px 0 16px;border-top:1px dashed var(--line);margin-top:2px}
+  .lbl{display:inline-block;font-weight:700;color:var(--warn);margin-top:10px}
+  .answer-key{color:var(--ok);font-weight:700}
+  .badge{font-size:12px;color:var(--muted)}
+  .kpi{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+  .kpi div{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+  .kpi b{display:block;font-size:26px;color:var(--brand)}
+  .kpi span{font-size:12px;color:var(--muted)}
+  hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+  .top{position:fixed;right:22px;bottom:22px;background:var(--brand);color:#04243a;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  @media(max-width:880px){nav.side{display:none}main{padding:20px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <h1>정보처리기사 실기</h1>
+  <p class="sub">마스터 학습 패키지 · 4주 완성</p>
+  <a class="group">시작</a>
+  <a href="#overview">① 시험 개요 &amp; 5년 트렌드</a>
+  <a href="#plan">② 4주 학습 플랜</a>
+  <a class="group">핵심 이론서</a>
+  <a href="#u1">U1. 소프트웨어 설계·요구사항</a>
+  <a href="#u2">U2. 화면설계·UI</a>
+  <a href="#u3">U3. 데이터 입출력·자료구조</a>
+  <a href="#u4">U4. 통합·인터페이스 구현</a>
+  <a href="#u5">U5. 서버프로그램·객체지향</a>
+  <a href="#u6">U6. 애플리케이션 테스트</a>
+  <a href="#u7">U7. DB·SQL 응용</a>
+  <a href="#u8">U8. 프로그래밍 언어</a>
+  <a href="#u9">U9. 운영체제·네트워크</a>
+  <a href="#u10">U10. SW개발보안·보안</a>
+  <a href="#u11">U11. SW패키징·신기술</a>
+  <a class="group">문제 풀이</a>
+  <a href="#exam">③ 기출 복원 모의고사</a>
+  <a href="#cheat">④ 막판 암기 치트시트</a>
+</nav>
+<main>
+<header class="hero">
+  <h1>정보처리기사 실기 마스터 학습 패키지</h1>
+  <p>① 최근 5년 출제 트렌드 분석 · ② 4주 핵심 이론서 · ③ 단원별 문제+상세해설 · ④ 기출 복원 문제집</p>
+  <p style="font-size:13px;opacity:.85">전 영역 균형 구성 · 모든 해설에 연관이론·오답풀이 포함 · 정답은 ▶ 클릭하여 펼쳐보기</p>
+</header>
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+<h2 class="sec">① 시험 개요 &amp; 최근 5년 출제 트렌드</h2>
+
+<div class="card note">
+<b>시험 형식</b> — 필답형(서술/단답/약술) 20문항, 각 5점, 총 100점, <b>60점 이상 합격</b>. 시험시간 150분(2시간 30분). 연 3회 시행. 기본적으로 문항 단위 채점(부분점수 거의 없음).
+</div>
+
+<div class="kpi">
+  <div><b>20</b><span>문항 / 각 5점</span></div>
+  <div><b>60점</b><span>합격 기준</span></div>
+  <div><b>150분</b><span>시험 시간</span></div>
+  <div><b>~20%</b><span>최근 평균 합격률</span></div>
+</div>
+
+<h3>출제 영역(NCS 12 능력단위) 비중</h3>
+<p>2020년 NCS 기반 개편 이후 출제 기준은 12개 능력단위입니다. 실기는 이 중 <b>프로그래밍 언어 활용 · SQL 응용 · SW개발보안</b>이 배점·난이도의 핵심입니다.</p>
+
+<table>
+<thead><tr><th>능력단위</th><th>실기 비중(추정)</th><th>유형</th><th>중요도</th></tr></thead>
+<tbody>
+<tr><td>프로그래밍 언어 활용 (C/Java/Python)</td><td>25~35%</td><td>코드 출력값/완성</td><td><span class="pill p-hi">최상</span></td></tr>
+<tr><td>SQL 응용 / 데이터베이스</td><td>15~20%</td><td>SQL 작성·정규화·용어</td><td><span class="pill p-hi">최상</span></td></tr>
+<tr><td>소프트웨어 개발보안 구축</td><td>10~15%</td><td>단답(암호화·공격기법)</td><td><span class="pill p-hi">상</span></td></tr>
+<tr><td>응용SW 기초기술 활용(OS·네트워크)</td><td>약 10%</td><td>단답·계산</td><td><span class="pill p-mid">상</span></td></tr>
+<tr><td>서버프로그램 구현(객체지향·디자인패턴)</td><td>5~10%</td><td>단답·약술</td><td><span class="pill p-mid">중</span></td></tr>
+<tr><td>소프트웨어 설계 / 요구사항 확인</td><td>5~10%</td><td>단답(UML·다이어그램)</td><td><span class="pill p-mid">중</span></td></tr>
+<tr><td>애플리케이션 테스트 관리</td><td>약 5%</td><td>단답(테스트기법·커버리지)</td><td><span class="pill p-mid">중</span></td></tr>
+<tr><td>인터페이스·통합·화면설계·패키징</td><td>5~10%</td><td>단답</td><td><span class="pill p-low">중하</span></td></tr>
+</tbody>
+</table>
+
+<h3>최근 5년(2021~2025) 핵심 트렌드</h3>
+<div class="card"><h4>1. 프로그래밍이 합격을 가른다</h4>
+<p>프로그래밍+SQL+계산 문제가 매회 <b>8~12문항</b>, 나머지가 이론 단답입니다. 프로그래밍은 코드를 읽고 <b>출력값</b>을 적는 유형이 대부분이며 난이도는 해마다 상승. 단순 암기로는 못 풀고 손으로 추적(trace)해야 합니다.</p></div>
+<div class="card"><h4>2. Python 비중 급증</h4>
+<p>과거 C·Java 중심에서 2024~2025년 들어 <b>Python이 회당 1문제 이상, 많게는 3문제</b>까지 출제. 리스트 슬라이싱·딕셔너리·세트·문자열 메서드가 단골. C·Java·Python <b>3개 언어 모두</b> 대비 필수.</p></div>
+<div class="card"><h4>3. 암기형 → 직접 작성형으로 이동</h4>
+<p>최근 <b>SQL 직접 작성</b>(SELECT/DDL), <b>알고리즘 추적</b> 비중 증가. 용어 단답도 평이한 용어 대신 <b>덜 쓰는 동의어</b>를 묻는 경향(예: JOIN을 동등조인·세타조인·세미조인·자연조인으로 출제).</p></div>
+<div class="card"><h4>4. 단골 빈출 이론(거의 매회 반복)</h4>
+<ul>
+<li><b>보안</b>: 대칭/비대칭키, DES·AES·RSA, 해시(SHA), SQL Injection, XSS, CSRF, 랜섬웨어, 스니핑/스푸핑</li>
+<li><b>DB</b>: 정규화(1NF~BCNF), 이상현상, 트랜잭션 ACID, 키(기본/후보/외래/슈퍼), 무결성</li>
+<li><b>네트워크</b>: OSI 7계층, TCP/UDP, IP·서브넷, 프로토콜(ARP·ICMP)</li>
+<li><b>객체지향</b>: 캡슐화·상속·다형성·추상화, 디자인패턴, 응집도/결합도</li>
+<li><b>테스트</b>: 화이트박스(구문·분기·조건 커버리지), 블랙박스(동치분할·경계값), V모델</li>
+<li><b>신기술 용어</b>: 매회 1~2개(블록체인, 도커, 디지털트윈 등)</li>
+</ul></div>
+
+<div class="card tip"><b>합격 전략 요약</b> — ① 프로그래밍 3언어 출력값 추적 매일 5문제, ② SQL·정규화·트랜잭션은 만점 목표, ③ 보안·네트워크·객체지향 용어는 단답 암기로 빠르게 득점, ④ 신기술 용어는 버리지 말되 깊이 들이지 말 것. <b>프로그래밍·SQL에서 50점 이상</b> 확보 후 이론 단답으로 합격선을 넘기는 구조가 현실적입니다.</div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section id="plan">
+<h2 class="sec">② 4주 학습 플랜 (1달 완성)</h2>
+<p>하루 2~3시간 기준. 오전 이론·오후 문제풀이를 권장합니다. 매주 일요일은 "오답 복습 + 약점 보강"으로 비워두세요.</p>
+
+<h3>WEEK 1 — 기초 다지기 (프로그래밍 + DB 시작)</h3>
+<table>
+<thead><tr><th>일차</th><th>학습 내용</th><th>목표</th></tr></thead>
+<tbody>
+<tr><td>1일</td><td>U8 C언어: 변수·연산자·조건·반복·배열·포인터 기초</td><td>코드 추적 감각 잡기</td></tr>
+<tr><td>2일</td><td>U8 C언어: 포인터/배열/문자열, 구조체, 함수(재귀)</td><td>포인터 완전 이해</td></tr>
+<tr><td>3일</td><td>U8 Java: 클래스·상속·오버라이딩·접근제어자</td><td>OOP 코드 읽기</td></tr>
+<tr><td>4일</td><td>U8 Python: 리스트/딕셔너리/세트/슬라이싱/문자열</td><td>파이썬 자료형 메서드</td></tr>
+<tr><td>5일</td><td>U7 DB: 키·무결성·정규화(1NF~BCNF)·이상현상</td><td>정규화 만점화</td></tr>
+<tr><td>6일</td><td>U7 SQL: DDL/DML/DCL, SELECT·JOIN·GROUP BY·서브쿼리</td><td>SQL 직접 작성</td></tr>
+<tr><td>7일</td><td>주간 복습 + U8/U7 문제 풀이</td><td>약점 점검</td></tr>
+</tbody>
+</table>
+
+<h3>WEEK 2 — 핵심 이론 1 (설계·테스트·객체지향)</h3>
+<table>
+<thead><tr><th>일차</th><th>학습 내용</th></tr></thead>
+<tbody>
+<tr><td>8일</td><td>U1 소프트웨어 설계: 개발방법론·UML·디자인기법·요구공학</td></tr>
+<tr><td>9일</td><td>U2 화면설계 UI + U4 통합·인터페이스 구현</td></tr>
+<tr><td>10일</td><td>U5 객체지향: 5대 특성·SOLID·응집도/결합도</td></tr>
+<tr><td>11일</td><td>U5 디자인 패턴(생성/구조/행위 23개 핵심)</td></tr>
+<tr><td>12일</td><td>U6 테스트: 화이트박스·블랙박스·V모델·통합테스트</td></tr>
+<tr><td>13일</td><td>U3 자료구조·데이터입출력(스택·큐·트리·정렬·해싱)</td></tr>
+<tr><td>14일</td><td>주간 복습 + 프로그래밍 매일 누적 풀이</td></tr>
+</tbody>
+</table>
+
+<h3>WEEK 3 — 핵심 이론 2 (OS·네트워크·보안)</h3>
+<table>
+<thead><tr><th>일차</th><th>학습 내용</th></tr></thead>
+<tbody>
+<tr><td>15일</td><td>U9 운영체제: 프로세스·스케줄링·교착상태·메모리(페이징)</td></tr>
+<tr><td>16일</td><td>U9 네트워크: OSI 7계층·TCP/IP·서브넷 계산·프로토콜</td></tr>
+<tr><td>17일</td><td>U10 보안 기초: 대칭/비대칭/해시 암호화 알고리즘</td></tr>
+<tr><td>18일</td><td>U10 공격기법: SQL Injection·XSS·CSRF·DoS·사회공학</td></tr>
+<tr><td>19일</td><td>U10 보안 솔루션·접근통제 + U11 패키징/형상관리</td></tr>
+<tr><td>20일</td><td>U11 신기술 용어 총정리(빈출 50선)</td></tr>
+<tr><td>21일</td><td>주간 복습 + 단답 약점 단어장 만들기</td></tr>
+</tbody>
+</table>
+
+<h3>WEEK 4 — 실전 마무리 (기출 회독 + 암기)</h3>
+<table>
+<thead><tr><th>일차</th><th>학습 내용</th></tr></thead>
+<tbody>
+<tr><td>22~24일</td><td>이 자료 ③ 기출 복원 모의고사 3회분 시간 재고 풀이 → 오답노트</td></tr>
+<tr><td>25~26일</td><td>최근 3개년 실제 기출(시나공/에듀온 가답안) 회독</td></tr>
+<tr><td>27일</td><td>프로그래밍 출력값 문제 집중(20문제 연속)</td></tr>
+<tr><td>28~29일</td><td>④ 치트시트 암기 + 틀린 용어 단어장 반복</td></tr>
+<tr><td>30일</td><td>전 범위 최종 점검, 약한 단원만 빠르게 재확인</td></tr>
+</tbody>
+</table>
+<div class="card warnbox"><b>시험 직전 체크</b> — 프로그래밍은 ① <code>++a</code>/<code>a++</code> 차이 ② 배열 인덱스 0시작 ③ 정수 나눗셈 버림 ④ Java <code>String</code> 비교 ⑤ Python 음수 인덱스/슬라이싱 step. 이 5개에서 실수가 가장 많이 나옵니다.</div>
+</section>
+<!-- ============ U1 ============ -->
+<section id="u1">
+<h2 class="sec">U1. 소프트웨어 설계 · 요구사항 확인</h2>
+
+<h3>1) 소프트웨어 개발 방법론</h3>
+<ul>
+<li><b>폭포수(Waterfall)</b>: 분석→설계→구현→테스트→유지보수 순차. 단계 명확하나 변경 어려움.</li>
+<li><b>프로토타입</b>: 시제품을 만들어 요구사항 도출, 점진적 보완.</li>
+<li><b>나선형(Spiral)</b>: 계획→<b>위험분석</b>→개발→평가 반복. <b>위험 최소화</b>가 핵심(대규모 시스템).</li>
+<li><b>애자일(Agile)</b>: 짧은 반복(Iteration)으로 빠르게 대응. 종류: <b>스크럼(Scrum), XP, 칸반</b>.</li>
+</ul>
+<div class="card note"><b>애자일 4대 가치</b>: ① 공정·도구보다 <b>개인과 상호작용</b> ② 문서보다 <b>작동하는 SW</b> ③ 계약보다 <b>고객과 협력</b> ④ 계획준수보다 <b>변화 대응</b>.</div>
+
+<h3>2) 요구공학 (요구사항 개발 프로세스)</h3>
+<p><b>도출 → 분석 → 명세 → 확인(검증)</b>. 요구사항은 <b>기능적</b>(시스템이 수행할 기능)과 <b>비기능적</b>(성능·보안·품질 등)으로 구분.</p>
+
+<h3>3) UML (통합 모델링 언어)</h3>
+<table>
+<thead><tr><th>구분</th><th>다이어그램</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td rowspan="4">구조적<br>(정적)</td><td>클래스</td><td>클래스·속성·관계 표현(가장 중요)</td></tr>
+<tr><td>객체</td><td>인스턴스 표현</td></tr>
+<tr><td>컴포넌트</td><td>물리적 컴포넌트·의존</td></tr>
+<tr><td>배치(Deployment)</td><td>하드웨어 노드 배치</td></tr>
+<tr><td rowspan="4">행위적<br>(동적)</td><td>유스케이스</td><td>사용자(액터)-기능 관계</td></tr>
+<tr><td>시퀀스</td><td>객체 간 <b>시간 순서</b> 메시지</td></tr>
+<tr><td>상태(State)</td><td>객체 상태 변화</td></tr>
+<tr><td>활동(Activity)</td><td>처리 흐름(플로차트형)</td></tr>
+</tbody>
+</table>
+<div class="card"><b>클래스 관계 6종</b>: 연관(Association), 집합(Aggregation, 속이 빈 마름모), 합성/포함(Composition, 채워진 마름모), 일반화(Generalization, 상속, 빈 삼각형), 의존(Dependency, 점선), 실체화(Realization).<br>
+<b>연관 다중성</b>: <code>1</code>(하나), <code>*</code>(다수), <code>0..1</code>, <code>1..*</code>.</div>
+
+<h3>4) 디자인 핵심 개념</h3>
+<ul>
+<li><b>추상화</b>: 과정/데이터/제어 추상화. <b>모듈화</b>: 기능 단위 분할.</li>
+<li><b>정보은닉</b>: 모듈 내부 데이터 숨김 → 변경 영향 최소화.</li>
+<li><b>아키텍처 패턴</b>: 계층화(Layered), 클라이언트-서버, 파이프-필터, MVC, 브로커, 마스터-슬레이브.</li>
+</ul>
+
+<h4 class="lbl">▣ U1 연습문제</h4>
+<div class="q"><span class="qno">[U1-1] 단답</span>
+<p>SW 개발 방법론 중 <b>위험분석(Risk Analysis)</b> 단계를 포함하여 점진적으로 개발하며, 대규모 시스템에 적합한 모델은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 나선형(Spiral) 모델</p>
+<p><b>해설</b> — 나선형은 「계획수립 → 위험분석 → 개발 및 검증 → 고객평가」를 반복하며 매 회전마다 위험을 분석·제거한다. '위험분석'이라는 키워드가 나오면 무조건 나선형이다.</p>
+<p><b>같이 알기</b> — 보헴(Boehm)이 제안. 점진적이라는 점에서 프로토타입과 헷갈리지만, 프로토타입은 '시제품으로 요구도출', 나선형은 '위험 최소화'가 핵심.</p>
+<p><b>오답 노트</b> — '폭포수'는 위험분석 단계가 없고 순차적이라 변경에 취약, '프로토타입'은 위험분석이 아니라 시제품 제작이 핵심이라 오답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U1-2] 단답</span>
+<p>객체 간 메시지를 <b>시간 순서</b>에 따라 표현하며, 객체의 생명선(Lifeline)과 활성화 박스로 상호작용을 나타내는 UML 동적 다이어그램은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 시퀀스(Sequence) 다이어그램</p>
+<p><b>해설</b> — 시퀀스는 가로축에 객체, 세로축에 시간을 두고 메시지(화살표)를 순서대로 표현한다. '시간 순서', '생명선', '메시지'가 키워드.</p>
+<p><b>같이 알기</b> — 동적(행위) 다이어그램 4종: 유스케이스·시퀀스·상태·활동. 정적(구조) 다이어그램: 클래스·객체·컴포넌트·배치·패키지.</p>
+<p><b>오답 노트</b> — '활동(Activity)'은 처리 흐름(분기·병합)을 표현하므로 시간순 메시지와 다르고, '상태(State)'는 한 객체의 상태 전이를 다루므로 오답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U1-3] 약술</span>
+<p>UML 클래스 관계에서 ( ① )은 전체-부분 관계이며 부분이 전체에 종속되어 생명주기를 함께하는 강한 관계(채워진 마름모)이고, ( ② )은 부분이 독립적으로 존재 가능한 약한 관계(빈 마름모)이다. ①, ②는?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: ① 합성(Composition) ② 집합(Aggregation)</p>
+<p><b>해설</b> — Composition은 "자동차-엔진"처럼 전체가 사라지면 부분도 사라지는 강한 포함(◆ 채워진 마름모). Aggregation은 "팀-선수"처럼 부분이 독립 존재 가능한 약한 포함(◇ 빈 마름모).</p>
+<p><b>오답 노트</b> — 빈 삼각형(△)은 일반화(상속)이므로 마름모 관계와 혼동 금지. 점선 화살표는 의존(Dependency).</p>
+</div></details></div>
+</section>
+
+<!-- ============ U2 ============ -->
+<section id="u2">
+<h2 class="sec">U2. 화면 설계 · UI</h2>
+<h3>1) UI 유형 &amp; 설계 원칙</h3>
+<ul>
+<li><b>UI 유형</b>: CLI(명령어), GUI(그래픽), NUI(자연어/제스처), VUI(음성), OUI(유기적).</li>
+<li><b>UI 설계 원칙 4가지</b>: <b>직관성</b>(쉽게 이해), <b>유효성</b>(정확·완벽 달성), <b>학습성</b>(쉽게 습득), <b>유연성</b>(오류 수용).</li>
+</ul>
+<div class="card note"><b>UX vs UI</b> — UI는 사용자가 접하는 <b>화면·요소</b>, UX는 사용 과정에서 느끼는 <b>총체적 경험·감정</b>.</div>
+
+<h3>2) UI 설계 도구</h3>
+<ul>
+<li><b>와이어프레임</b>: 화면 골격(레이아웃) 스케치.</li>
+<li><b>목업(Mockup)</b>: 와이어프레임보다 실제에 가까운 정적 형태(동작 X).</li>
+<li><b>프로토타입</b>: 상호작용이 가능한 동적 모형.</li>
+<li><b>스토리보드</b>: 화면 + 설명 + 흐름을 담은 산출물(개발자·디자이너 협업 문서).</li>
+</ul>
+
+<h3>3) 품질 표준</h3>
+<p><b>ISO/IEC 9126 → 25010</b> 으로 대체. 사용성(Usability), 기능성, 신뢰성, 효율성, 유지보수성, 이식성. <b>웹 접근성(WCAG)</b>도 출제 가능.</p>
+
+<h4 class="lbl">▣ U2 연습문제</h4>
+<div class="q"><span class="qno">[U2-1] 단답</span>
+<p>UI 설계 도구 중 <b>실제 화면과 유사하게 만들지만 실제 동작은 하지 않는 정적 산출물</b>을 무엇이라 하는가?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 목업(Mockup)</p>
+<p><b>해설</b> — 단계: 와이어프레임(골격) → 목업(실제 유사·정적) → 프로토타입(동작 가능). "실제와 유사하지만 동작 X" = 목업.</p>
+<p><b>오답 노트</b> — '프로토타입'은 클릭·전환 등 상호작용이 가능하므로 '동작하지 않는다'는 조건에 위배되어 오답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U2-2] 단답</span>
+<p>UI 설계 원칙 중 "사용자가 의도한 바를 <b>정확하고 완벽하게</b> 달성해야 한다"는 원칙은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 유효성</p>
+<p><b>해설</b> — 4원칙: 직관성(누구나 쉽게 이해), 유효성(정확·완벽 달성), 학습성(쉽게 배움), 유연성(오류·실수 수용). '정확·완벽 달성'은 유효성.</p>
+<p><b>같이 알기</b> — '오류를 최소화하고 수용'은 유연성, '쉽게 익힘'은 학습성. 키워드로 구분하면 실수 없음.</p>
+</div></details></div>
+</section>
+<!-- ============ U3 ============ -->
+<section id="u3">
+<h2 class="sec">U3. 데이터 입출력 구현 · 자료구조</h2>
+<h3>1) 선형 자료구조</h3>
+<ul>
+<li><b>스택(Stack)</b>: LIFO(후입선출). push/pop. 활용: 함수호출, 재귀, 후위표기 계산, 괄호검사.</li>
+<li><b>큐(Queue)</b>: FIFO(선입선출). enqueue/dequeue. 활용: 스케줄링, 버퍼.</li>
+<li><b>데크(Deque)</b>: 양방향 삽입·삭제. <b>연결리스트</b>: 노드+포인터, 삽입·삭제 용이.</li>
+</ul>
+<h3>2) 비선형 자료구조</h3>
+<ul>
+<li><b>트리</b>: 계층 구조. <b>이진트리</b> 순회 — 전위(Root→L→R), 중위(L→Root→R), 후위(L→R→Root).</li>
+<li><b>그래프</b>: 정점+간선. 방향/무방향. 탐색: DFS(깊이, 스택), BFS(너비, 큐).</li>
+</ul>
+<h3>3) 정렬 알고리즘</h3>
+<table>
+<thead><tr><th>정렬</th><th>평균 복잡도</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td>버블/선택/삽입</td><td>O(n²)</td><td>단순, 소규모</td></tr>
+<tr><td>퀵(Quick)</td><td>O(n log n)</td><td>분할정복, 피벗(최악 O(n²))</td></tr>
+<tr><td>병합(Merge)</td><td>O(n log n)</td><td>분할정복, 안정 정렬</td></tr>
+<tr><td>힙(Heap)</td><td>O(n log n)</td><td>완전이진트리 이용</td></tr>
+</tbody>
+</table>
+<h3>4) 해싱 &amp; 데이터 모델</h3>
+<ul>
+<li><b>해싱</b>: 해시함수로 주소 계산. <b>충돌(Collision)</b> 발생 시 — 개방주소법(선형/이차 탐사), 체이닝.</li>
+<li><b>데이터 모델 3요소</b>: 구조(Structure), 연산(Operation), 제약조건(Constraint).</li>
+<li><b>설계 절차</b>: 개념적(ERD) → 논리적(정규화·스키마) → 물리적(인덱스·저장).</li>
+</ul>
+
+<h4 class="lbl">▣ U3 연습문제</h4>
+<div class="q"><span class="qno">[U3-1] 단답</span>
+<p>다음 이진트리를 <b>후위 순회(Post-order)</b>한 결과를 쓰시오.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A<br>&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;\<br>&nbsp;&nbsp;B&nbsp;&nbsp;&nbsp;C<br>&nbsp;/&nbsp;\<br>D&nbsp;&nbsp;E</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: D E B C A</p>
+<p><b>해설</b> — 후위 = 왼쪽→오른쪽→루트. A의 왼쪽 서브트리(B) 먼저: B의 후위는 D,E,B. 그다음 A의 오른쪽(C). 마지막 루트 A. → <b>D E B C A</b>.</p>
+<p><b>같이 알기</b> — 같은 트리의 전위(Root→L→R)=A B D E C, 중위(L→Root→R)=D B E A C. 세 순회를 모두 연습하면 어떤 순서가 나와도 대응 가능.</p>
+<p><b>오답 노트</b> — 'D B E C A'로 적으면 중위·후위를 섞은 실수. 후위는 루트가 <b>항상 맨 마지막</b>, 전위는 루트가 맨 앞이라는 점을 기준으로 검산하라.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U3-2] 단답</span>
+<p>후입선출(LIFO) 구조로, 재귀 함수 호출과 후위 표기식 계산에 사용되는 선형 자료구조는?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 스택(Stack)</p>
+<p><b>해설</b> — LIFO = Stack. 함수 호출 시 복귀 주소를 스택에 쌓는다.</p>
+<p><b>오답 노트</b> — '큐(Queue)'는 FIFO(선입선출)로 스케줄링·버퍼에 쓰이므로 LIFO 조건에 위배되어 오답.</p>
+</div></details></div>
+</section>
+
+<!-- ============ U4 ============ -->
+<section id="u4">
+<h2 class="sec">U4. 통합 구현 · 인터페이스 구현</h2>
+<h3>1) 모듈 &amp; 연계</h3>
+<ul>
+<li><b>모듈화 평가</b>: <b>응집도 高 + 결합도 低</b>가 좋은 설계.</li>
+<li><b>EAI(Enterprise Application Integration)</b> 유형: Point-to-Point, Hub&amp;Spoke, Message Bus, Hybrid.</li>
+<li><b>ESB</b>: 서비스 중심 느슨한 결합의 미들웨어.</li>
+</ul>
+<h3>2) 인터페이스 데이터 표준 / 통신</h3>
+<ul>
+<li><b>JSON</b>: 키-값 경량 데이터 포맷. <b>XML</b>: 태그 기반 구조화. <b>YAML</b>: 들여쓰기 기반.</li>
+<li><b>AJAX</b>: 비동기 통신(페이지 갱신 없이 데이터 교환).</li>
+<li><b>REST</b>: 자원(URI)+HTTP메서드(GET/POST/PUT/DELETE) 기반 아키텍처. <b>SOAP</b>: XML 기반 프로토콜.</li>
+</ul>
+<h3>3) 인터페이스 보안 &amp; 검증</h3>
+<ul>
+<li>보안: <b>IPSec</b>(네트워크 계층), <b>SSL/TLS</b>(전송 계층), <b>S-HTTP</b>(응용 계층).</li>
+<li>구현 검증 도구: <b>xUnit, STAF, FitNesse, NTAF, Selenium, watir</b>.</li>
+</ul>
+
+<h4 class="lbl">▣ U4 연습문제</h4>
+<div class="q"><span class="qno">[U4-1] 단답</span>
+<p>속성-값(key:value) 쌍으로 데이터를 표현하는 경량 데이터 교환 형식으로, AJAX 통신에서 XML 대체로 널리 쓰이는 것은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: JSON (JavaScript Object Notation)</p>
+<p><b>해설</b> — JSON은 <code>{"name":"kim"}</code>처럼 키-값으로 표현하는 경량 포맷. XML보다 가볍고 파싱이 빨라 REST API·AJAX에서 표준처럼 쓰인다.</p>
+<p><b>오답 노트</b> — 'XML'은 태그 기반(<code>&lt;name&gt;kim&lt;/name&gt;</code>)으로 무겁고, 'YAML'은 설정 파일 위주라서 'AJAX 경량 교환' 문맥에는 JSON이 정답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U4-2] 단답</span>
+<p>자원(Resource)을 URI로 표현하고 HTTP 메서드(GET·POST·PUT·DELETE)로 처리하는 웹 서비스 아키텍처 스타일은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: REST (REpresentational State Transfer)</p>
+<p><b>해설</b> — REST는 자원을 URI로 식별하고 HTTP 메서드로 CRUD를 수행하는 무상태(Stateless) 아키텍처. REST를 따르는 API를 RESTful API라 한다.</p>
+<p><b>오답 노트</b> — 'SOAP'은 XML 기반 메시지 프로토콜로 무겁고 WSDL/UDDI를 동반하므로, 'URI+HTTP메서드 경량 스타일' 조건에서는 REST가 정답.</p>
+</div></details></div>
+</section>
+<!-- ============ U5 ============ -->
+<section id="u5">
+<h2 class="sec">U5. 서버 프로그램 구현 · 객체지향</h2>
+<h3>1) 객체지향 5대 특성</h3>
+<ul>
+<li><b>캡슐화(Encapsulation)</b>: 데이터+메서드를 묶고 내부 은닉 → 결합도 낮춤.</li>
+<li><b>상속(Inheritance)</b>: 상위 클래스 속성·메서드 재사용.</li>
+<li><b>다형성(Polymorphism)</b>: 같은 메시지에 객체마다 다르게 반응(오버로딩·오버라이딩).</li>
+<li><b>추상화(Abstraction)</b>: 공통 속성 추출. <b>정보은닉</b>: 내부 구현 감춤.</li>
+</ul>
+<div class="card note"><b>오버로딩 vs 오버라이딩</b> — 오버로딩(Overloading): 같은 이름, <b>다른 매개변수</b>(한 클래스 내). 오버라이딩(Overriding): <b>상속</b>받아 메서드를 <b>재정의</b>(시그니처 동일).</div>
+
+<h3>2) SOLID 원칙</h3>
+<table>
+<thead><tr><th>원칙</th><th>의미</th></tr></thead>
+<tbody>
+<tr><td>SRP 단일책임</td><td>클래스는 하나의 책임만</td></tr>
+<tr><td>OCP 개방-폐쇄</td><td>확장엔 열림, 수정엔 닫힘</td></tr>
+<tr><td>LSP 리스코프치환</td><td>하위형은 상위형 대체 가능</td></tr>
+<tr><td>ISP 인터페이스분리</td><td>사용 안 하는 인터페이스 의존 X</td></tr>
+<tr><td>DIP 의존역전</td><td>구체 클래스가 아닌 추상에 의존</td></tr>
+</tbody>
+</table>
+
+<h3>3) 응집도 &amp; 결합도 (순서 암기 필수)</h3>
+<p><b>응집도(높을수록 좋음, 강→약)</b>: 기능적 &gt; 순차적 &gt; 교환적(통신적) &gt; 절차적 &gt; 시간적 &gt; 논리적 &gt; 우연적.</p>
+<p><b>결합도(낮을수록 좋음, 약→강)</b>: 자료 &lt; 스탬프 &lt; 제어 &lt; 외부 &lt; 공통 &lt; 내용.</p>
+
+<h3>4) 디자인 패턴 (GoF 23개)</h3>
+<table>
+<thead><tr><th>분류</th><th>패턴(빈출)</th></tr></thead>
+<tbody>
+<tr><td>생성(5)</td><td><b>싱글톤, 팩토리메서드, 추상팩토리, 빌더, 프로토타입</b></td></tr>
+<tr><td>구조(7)</td><td><b>어댑터, 브리지, 컴포지트, 데코레이터, 퍼사드, 프록시, 플라이웨이트</b></td></tr>
+<tr><td>행위(11)</td><td><b>옵서버, 전략, 책임연쇄, 커맨드, 상태, 템플릿메서드, 반복자, 중재자</b> 등</td></tr>
+</tbody>
+</table>
+<div class="card"><b>자주 출제</b>: <b>싱글톤</b>(인스턴스 1개 보장), <b>옵서버</b>(상태변화 자동 통지), <b>팩토리메서드</b>(객체생성 캡슐화), <b>어댑터</b>(호환 안되는 인터페이스 연결).</div>
+
+<h4 class="lbl">▣ U5 연습문제</h4>
+<div class="q"><span class="qno">[U5-1] 단답</span>
+<p>객체지향 특성 중, 같은 메시지(메서드 호출)에 대해 객체의 타입에 따라 서로 다르게 동작하는 성질로, 오버라이딩·오버로딩으로 구현되는 것은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 다형성(Polymorphism)</p>
+<p><b>해설</b> — 동일 인터페이스(메시지)에 객체마다 다른 구현으로 반응. 예: <code>draw()</code>를 Circle·Rect가 각각 다르게 구현.</p>
+<p><b>오답 노트</b> — '캡슐화'는 데이터 은닉, '상속'은 재사용이라 '다르게 동작' 조건과 다름. 다형성은 '여러 형태'라는 뜻을 기억.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U5-2] 단답</span>
+<p>GoF 디자인 패턴 중, 클래스의 인스턴스가 오직 <b>하나만 생성</b>되도록 보장하고 전역 접근점을 제공하는 생성 패턴은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 싱글톤(Singleton)</p>
+<p><b>해설</b> — 생성자를 private으로 막고 정적 메서드로 유일 인스턴스를 반환. DB 커넥션 풀·로그·설정 객체에 사용.</p>
+<p><b>같이 알기</b> — 생성 패턴 5개: 싱글톤·팩토리메서드·추상팩토리·빌더·프로토타입. '하나만'=싱글톤.</p>
+<p><b>오답 노트</b> — '프로토타입'은 기존 객체를 복제(clone)하여 생성하는 패턴이라 '하나만 보장'과 반대 개념이므로 오답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U5-3] 단답</span>
+<p>결합도 중 가장 결합 정도가 <b>강한(나쁜)</b> 것으로, 한 모듈이 다른 모듈의 내부 데이터나 기능을 직접 참조·변경하는 결합은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 내용 결합도(Content Coupling)</p>
+<p><b>해설</b> — 결합도 약→강: 자료&lt;스탬프&lt;제어&lt;외부&lt;공통&lt;<b>내용</b>. 내용 결합은 모듈 내부를 직접 건드려 가장 위험.</p>
+<p><b>오답 노트</b> — '공통 결합'은 전역변수 공유로 두 번째로 강하지만 내부 직접 참조는 아니므로, '직접 참조·변경'이면 내용 결합이 정답.</p>
+</div></details></div>
+</section>
+
+<!-- ============ U6 ============ -->
+<section id="u6">
+<h2 class="sec">U6. 애플리케이션 테스트 관리</h2>
+<h3>1) 테스트 분류</h3>
+<ul>
+<li><b>화이트박스</b>(구조 기반): 내부 로직 검사. 종류 — <b>구문(문장)·분기(결정)·조건·조건/결정·다중조건·경로</b> 커버리지.</li>
+<li><b>블랙박스</b>(명세 기반): 입출력 검사. 종류 — <b>동치분할, 경계값분석, 원인-결과, 오류추정, 비교, 결정테이블</b>.</li>
+</ul>
+<div class="card note"><b>커버리지 강도 순</b>: 구문 ≤ 분기(결정) ≤ 조건 ≤ 분기/조건 ≤ 변형조건/결정(MC/DC) ≤ 다중조건. 보통 <b>구문</b>이 가장 약하고 <b>다중조건</b>이 가장 강하다.</div>
+
+<h3>2) 테스트 레벨 &amp; V모델</h3>
+<p><b>단위 → 통합 → 시스템 → 인수</b> 테스트. V모델에서 요구분석↔인수, 시스템설계↔시스템, 상세설계↔통합, 구현↔단위가 대응.</p>
+<ul>
+<li><b>통합 테스트</b>: 하향식(Top-down, <b>스텁 Stub</b> 사용), 상향식(Bottom-up, <b>드라이버 Driver</b> 사용), 빅뱅, 샌드위치.</li>
+</ul>
+<h3>3) 기타</h3>
+<ul>
+<li><b>회귀(Regression) 테스트</b>: 수정 후 기존 기능 영향 확인.</li>
+<li><b>알파/베타 테스트</b>: 알파=개발자 환경, 베타=실 사용자 환경.</li>
+<li><b>테스트 오라클</b>: 참(True)·샘플링·휴리스틱·일관성검사.</li>
+</ul>
+
+<h4 class="lbl">▣ U6 연습문제</h4>
+<div class="q"><span class="qno">[U6-1] 단답</span>
+<p>화이트박스 테스트의 커버리지 중, 프로그램의 모든 <b>분기(조건문의 참·거짓)</b>가 적어도 한 번씩 수행되도록 하는 커버리지는?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 분기(결정) 커버리지 (Branch / Decision Coverage)</p>
+<p><b>해설</b> — 각 결정문이 T/F를 모두 한 번씩 거치게 한다. 구문 커버리지(모든 문장 실행)보다 강하다.</p>
+<p><b>오답 노트</b> — '조건 커버리지'는 결정문 내 <b>개별 조건</b>의 T/F를 다루므로 '분기 전체'와 다르다. '구문 커버리지'는 분기를 보장하지 못해 더 약하므로 오답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U6-2] 단답</span>
+<p>하향식 통합 테스트에서 아직 구현되지 않은 <b>하위 모듈</b>을 대신하는 가짜 모듈을 ( ① ), 상향식 통합에서 <b>상위 모듈</b>을 대신해 하위 모듈을 호출·구동하는 모듈을 ( ② )라 한다.</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: ① 스텁(Stub) ② 드라이버(Driver)</p>
+<p><b>해설</b> — 하향식(위→아래)은 하위가 없어 <b>스텁</b>으로 대체, 상향식(아래→위)은 상위가 없어 <b>드라이버</b>로 호출. "하향식-스텁, 상향식-드라이버"로 외운다.</p>
+<p><b>오답 노트</b> — 둘을 바꿔 쓰는 실수가 가장 흔하다. <b>S</b>tub은 위에서 내려오는 하향식, <b>D</b>river는 아래서 올려보내는 상향식으로 첫 글자 매칭.</p>
+</div></details></div>
+</section>
+<!-- ============ U7 ============ -->
+<section id="u7">
+<h2 class="sec">U7. 데이터베이스 · SQL 응용 <span class="pill p-hi">최상</span></h2>
+
+<h3>1) 키(Key)</h3>
+<ul>
+<li><b>슈퍼키</b>: 유일성 O, 최소성 X. <b>후보키</b>: 유일성 O + 최소성 O.</li>
+<li><b>기본키(PK)</b>: 후보키 중 선택, NULL·중복 불가. <b>대체키</b>: 후보키 중 PK 제외분.</li>
+<li><b>외래키(FK)</b>: 다른 릴레이션 PK 참조(참조 무결성).</li>
+</ul>
+<h3>2) 무결성 제약</h3>
+<ul>
+<li><b>개체 무결성</b>: PK는 NULL·중복 불가.</li>
+<li><b>참조 무결성</b>: FK는 참조 대상 PK에 존재하거나 NULL.</li>
+<li><b>도메인 무결성</b>: 속성값은 정의된 도메인에 속함.</li>
+</ul>
+<h3>3) 이상현상 &amp; 정규화 (빈출 만점 포인트)</h3>
+<p><b>이상현상(Anomaly)</b>: 삽입·삭제·갱신 이상. 함수적 종속의 잘못된 설계로 발생.</p>
+<table>
+<thead><tr><th>단계</th><th>조건(제거 대상)</th></tr></thead>
+<tbody>
+<tr><td>1NF</td><td>모든 속성이 <b>원자값</b>(반복그룹 제거)</td></tr>
+<tr><td>2NF</td><td>1NF + <b>부분 함수 종속 제거</b>(완전 함수 종속)</td></tr>
+<tr><td>3NF</td><td>2NF + <b>이행적 함수 종속 제거</b></td></tr>
+<tr><td>BCNF</td><td>3NF + <b>결정자가 모두 후보키</b></td></tr>
+<tr><td>4NF</td><td>다치(다중값) 종속 제거</td></tr>
+<tr><td>5NF</td><td>조인 종속 제거</td></tr>
+</tbody>
+</table>
+<div class="card note">암기: <b>도부이결다조</b> (도메인1NF→부분2NF→이행3NF→결정자BCNF→다치4NF→조인5NF).</div>
+
+<h3>4) 트랜잭션 ACID</h3>
+<ul>
+<li><b>원자성(Atomicity)</b>: 전부 수행 or 전부 취소(All or Nothing).</li>
+<li><b>일관성(Consistency)</b>: 수행 전후 DB 일관 상태 유지.</li>
+<li><b>독립성/격리성(Isolation)</b>: 동시 실행 트랜잭션 간 간섭 없음.</li>
+<li><b>지속성(Durability)</b>: 완료된 결과는 영구 반영.</li>
+</ul>
+<p><b>제어어(TCL)</b>: COMMIT, ROLLBACK, SAVEPOINT. <b>병행제어</b>: 로킹(Locking), 2PL.</p>
+
+<h3>5) SQL 핵심 문법</h3>
+<table>
+<thead><tr><th>구분</th><th>명령어</th></tr></thead>
+<tbody>
+<tr><td>DDL(정의)</td><td>CREATE, ALTER, DROP, TRUNCATE</td></tr>
+<tr><td>DML(조작)</td><td>SELECT, INSERT, UPDATE, DELETE</td></tr>
+<tr><td>DCL(제어)</td><td>GRANT, REVOKE, COMMIT, ROLLBACK</td></tr>
+</tbody>
+</table>
+<pre><span class="cm">-- 기본 SELECT 구조 (실행 순서: FROM→WHERE→GROUP BY→HAVING→SELECT→ORDER BY)</span>
+<span class="kw">SELECT</span> 부서, <span class="nm">COUNT</span>(*) <span class="kw">AS</span> 인원, <span class="nm">AVG</span>(급여) <span class="kw">AS</span> 평균급여
+<span class="kw">FROM</span> 사원
+<span class="kw">WHERE</span> 입사년도 &gt;= <span class="nm">2020</span>
+<span class="kw">GROUP BY</span> 부서
+<span class="kw">HAVING</span> <span class="nm">COUNT</span>(*) &gt;= <span class="nm">3</span>
+<span class="kw">ORDER BY</span> 평균급여 <span class="kw">DESC</span>;</pre>
+<div class="card"><b>JOIN 동의어(최근 빈출)</b>: 동등조인(Equi, =조건), 자연조인(Natural, 같은 이름 컬럼 자동), 세타조인(Theta, 비교연산자 일반), 세미조인(Semi, 한쪽만 결과), 외부조인(Outer, 매칭 안돼도 포함). <b>WHERE 절 =</b>로 묶는 전통적 조인을 <b>동등조인</b>이라 부른다.</div>
+
+<h4 class="lbl">▣ U7 연습문제</h4>
+<div class="q"><span class="qno">[U7-1] 단답</span>
+<p>릴레이션에서 <b>유일성</b>과 <b>최소성</b>을 모두 만족하는 키는?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 후보키(Candidate Key)</p>
+<p><b>해설</b> — 유일성=튜플 구별, 최소성=불필요한 속성 없음. 둘 다 만족=후보키. 슈퍼키는 유일성만 있고 최소성은 없을 수 있다.</p>
+<p><b>오답 노트</b> — '기본키'는 후보키 중 '선택된 하나'이므로 정의 자체(둘 다 만족)는 후보키가 정답. '슈퍼키'는 최소성 미보장이라 오답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U7-2] 단답</span>
+<p>정규화 과정에서 ( ① )은(는) <b>부분 함수 종속</b>을 제거하는 단계이고, ( ② )은(는) <b>이행적 함수 종속</b>을 제거하는 단계이다.</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: ① 제2정규형(2NF) ② 제3정규형(3NF)</p>
+<p><b>해설</b> — 1NF(원자값)→2NF(부분종속 제거)→3NF(이행종속 제거)→BCNF(결정자=후보키). "부분=2, 이행=3"으로 숫자 매칭.</p>
+<p><b>같이 알기</b> — 이행적 종속: A→B, B→C이면 A→C가 성립하는 간접 종속. 이를 분해하는 것이 3NF.</p>
+<p><b>오답 노트</b> — BCNF는 '결정자가 후보키가 아닌 종속'을 제거하므로 이행종속(3NF)과 혼동하면 안 된다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U7-3] SQL 작성</span>
+<p>'학생(STUDENT)' 테이블에서 학과(DEPT)가 '컴퓨터'인 학생의 이름(NAME)과 학년(GRADE)을 학년 내림차순으로 조회하는 SQL을 작성하시오.</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답:</p>
+<pre><span class="kw">SELECT</span> NAME, GRADE
+<span class="kw">FROM</span> STUDENT
+<span class="kw">WHERE</span> DEPT = <span class="st">'컴퓨터'</span>
+<span class="kw">ORDER BY</span> GRADE <span class="kw">DESC</span>;</pre>
+<p><b>해설</b> — 문자열은 <b>작은따옴표</b>로 감싼다. 내림차순은 <code>DESC</code>(오름차순은 생략 또는 ASC). 채점에서 세미콜론 유무는 보통 무관하나 습관화 권장.</p>
+<p><b>오답 노트</b> — <code>DEPT = "컴퓨터"</code>처럼 큰따옴표를 쓰면 일부 DBMS에서 식별자로 인식해 오류. <code>ORDER BY DESC GRADE</code>처럼 순서를 바꾸면 문법 오류.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U7-4] 단답</span>
+<p>트랜잭션의 특성 중 "트랜잭션의 연산은 모두 실행되거나 모두 실행되지 않아야 한다(All or Nothing)"는 성질은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 원자성(Atomicity)</p>
+<p><b>해설</b> — ACID 중 A. 일부만 반영되는 부분 완료를 허용하지 않으며, 실패 시 ROLLBACK으로 전부 취소.</p>
+<p><b>오답 노트</b> — '일관성'은 무결성 유지, '지속성'은 완료 후 영구 반영이라 'All or Nothing' 키워드와 다르다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U7-5] SQL/DDL</span>
+<p>학생 테이블의 PHONE 컬럼(가변길이 문자 20)을 추가하는 SQL을 작성하시오.</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답:</p>
+<pre><span class="kw">ALTER TABLE</span> STUDENT <span class="kw">ADD</span> PHONE <span class="nm">VARCHAR</span>(<span class="nm">20</span>);</pre>
+<p><b>해설</b> — 컬럼 추가는 <code>ALTER TABLE ~ ADD</code>. 가변길이 문자는 <code>VARCHAR(n)</code>(고정길이는 CHAR). 일부 DBMS는 <code>ADD COLUMN</code>도 허용.</p>
+<p><b>같이 알기</b> — 컬럼 삭제: <code>ALTER TABLE STUDENT DROP COLUMN PHONE;</code> / 변경: <code>MODIFY</code>(Oracle) 또는 <code>ALTER COLUMN</code>.</p>
+<p><b>오답 노트</b> — 테이블 자체 삭제 <code>DROP TABLE</code>과 컬럼 추가 <code>ALTER</code>를 혼동하지 말 것. <code>TRUNCATE</code>는 데이터만 전체 삭제(구조 유지).</p>
+</div></details></div>
+</section>
+<!-- ============ U8 ============ -->
+<section id="u8">
+<h2 class="sec">U8. 프로그래밍 언어 활용 (C / Java / Python) <span class="pill p-hi">최상</span></h2>
+<div class="card warnbox"><b>이 단원이 합격을 결정합니다.</b> 코드를 "읽고 출력값 적기"가 핵심. 반드시 손으로 변수값을 표로 추적하며 풀어야 합니다.</div>
+
+<h3>1) C 언어 핵심</h3>
+<ul>
+<li><b>정수 나눗셈은 버림</b>: <code>7/2 → 3</code>, <code>7%2 → 1</code>. 실수 결과 원하면 <code>7.0/2</code>.</li>
+<li><b>전위/후위 증감</b>: <code>++a</code>(먼저 증가 후 사용), <code>a++</code>(사용 후 증가).</li>
+<li><b>배열·포인터</b>: <code>*(arr+i) == arr[i]</code>. 포인터는 주소를 담는 변수.</li>
+<li><b>형식문자</b>: <code>%d</code>정수 <code>%f</code>실수 <code>%c</code>문자 <code>%s</code>문자열 <code>%x</code>16진수.</li>
+</ul>
+
+<h3>2) Java 핵심</h3>
+<ul>
+<li><b>클래스·상속</b>: <code>extends</code>, 메서드 오버라이딩 → <b>실행 시 실제 객체 타입의 메서드 호출(동적 바인딩)</b>.</li>
+<li><b>String 비교</b>: <code>==</code>는 주소 비교, 값 비교는 <code>.equals()</code>.</li>
+<li><b>접근제어자</b>: public &gt; protected &gt; default &gt; private.</li>
+</ul>
+
+<h3>3) Python 핵심 (비중 급증)</h3>
+<ul>
+<li><b>슬라이싱</b>: <code>s[start:stop:step]</code>, stop 미포함. 음수 인덱스 가능(<code>s[-1]</code> 마지막).</li>
+<li><b>리스트</b>: <code>append, pop, sort, len, sum</code>. <b>딕셔너리</b>: <code>{k:v}</code>, <code>.keys() .values() .items()</code>.</li>
+<li><b>정수 나눗셈</b>: <code>//</code>(몫), <code>%</code>(나머지), <code>/</code>는 실수.</li>
+<li><b>문자열 뒤집기</b>: <code>s[::-1]</code>.</li>
+</ul>
+
+<h4 class="lbl">▣ U8 프로그래밍 출력값 문제</h4>
+
+<div class="q"><span class="qno">[U8-1] C · 출력값</span>
+<pre>#include &lt;stdio.h&gt;
+int main(){
+    int a = 5, b = 2;
+    int c = a / b;
+    int d = a % b;
+    printf("%d %d", c, d);
+    return 0;
+}</pre>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 2 1</p>
+<p><b>해설</b> — 정수 나눗셈 <code>5/2=2</code>(소수점 버림), 나머지 <code>5%2=1</code>. 출력은 공백 한 칸으로 <code>2 1</code>.</p>
+<p><b>오답 노트</b> — <code>2.5 1</code>로 쓰면 실수 나눗셈으로 착각한 것. C에서 <b>int/int는 항상 정수</b>임을 기억.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U8-2] C · 전위/후위 증감</span>
+<pre>#include &lt;stdio.h&gt;
+int main(){
+    int a = 3;
+    int b = a++ + ++a;
+    printf("%d %d", a, b);
+    return 0;
+}</pre>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 5 8</p>
+<p><b>해설</b> — <code>a++</code>: 현재값 3 사용 후 a=4. 이어 <code>++a</code>: a를 5로 만든 뒤 5 사용. 따라서 b = 3 + 5 = 8, a = 5.</p>
+<p><b>오답 노트</b> — <code>b=7</code>로 적으면 후위에서 증가분을 미리 반영한 실수. 후위 <code>a++</code>는 <b>그 식에서 옛값을 쓰고</b> 다음 줄/다음 사용부터 증가된 값이 적용된다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U8-3] C · 포인터/배열</span>
+<pre>#include &lt;stdio.h&gt;
+int main(){
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *p = arr;
+    printf("%d ", *(p+2));
+    printf("%d", *p + 2);
+    return 0;
+}</pre>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 30 12</p>
+<p><b>해설</b> — <code>*(p+2)</code>는 arr[2]=30. <code>*p + 2</code>는 arr[0](=10) + 2 = 12. 괄호 위치로 의미가 완전히 달라진다.</p>
+<p><b>같이 알기</b> — <code>*(p+i) == p[i] == arr[i]</code>. 포인터 산술은 자료형 크기만큼 이동.</p>
+<p><b>오답 노트</b> — 둘 다 30 또는 둘 다 12로 적으면 연산자 우선순위 착각. <code>*(p+2)</code>는 "주소 이동 후 역참조", <code>*p+2</code>는 "역참조 후 덧셈".</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U8-4] C · 반복문 합계</span>
+<pre>#include &lt;stdio.h&gt;
+int main(){
+    int sum = 0;
+    for(int i = 1; i &lt;= 10; i++){
+        if(i % 2 == 0) sum += i;
+    }
+    printf("%d", sum);
+    return 0;
+}</pre>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 30</p>
+<p><b>해설</b> — 1~10 중 짝수(2,4,6,8,10)의 합 = 2+4+6+8+10 = 30.</p>
+<p><b>오답 노트</b> — 55로 적으면 전체합(홀수 포함). <code>i%2==0</code> 조건으로 짝수만 더한다는 점 확인.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U8-5] C · 재귀(팩토리얼)</span>
+<pre>#include &lt;stdio.h&gt;
+int f(int n){
+    if(n &lt;= 1) return 1;
+    return n * f(n-1);
+}
+int main(){ printf("%d", f(4)); return 0; }</pre>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 24</p>
+<p><b>해설</b> — f(4)=4·f(3)=4·3·f(2)=4·3·2·f(1)=4·3·2·1 = 24. 재귀는 종료조건(n≤1)에서 1 반환 후 거슬러 곱한다.</p>
+<p><b>같이 알기</b> — 재귀 호출은 스택에 쌓였다가 종료조건부터 되돌아오며 계산. 호출 깊이를 표로 그려 추적하면 안전.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U8-6] Java · 오버라이딩(다형성)</span>
+<pre>class A {
+    int calc(){ return 10; }
+}
+class B extends A {
+    int calc(){ return 20; }
+}
+public class Main {
+    public static void main(String[] args){
+        A obj = new B();
+        System.out.print(obj.calc());
+    }
+}</pre>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 20</p>
+<p><b>해설</b> — 참조형은 A지만 실제 객체는 B. 오버라이딩된 메서드는 <b>실제 객체 타입(B)</b>의 것이 호출(동적 바인딩) → 20.</p>
+<p><b>오답 노트</b> — 10으로 적으면 선언형(A)을 따른다고 착각. Java 인스턴스 메서드는 실행 시점의 실제 객체로 결정된다(필드는 반대로 선언형 기준이니 주의).</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U8-7] Java · 배열·반복</span>
+<pre>public class Main {
+    public static void main(String[] args){
+        int[] a = {1,2,3,4,5};
+        int s = 0;
+        for(int i=0; i&lt;a.length; i++){
+            if(i % 2 == 0) s += a[i];
+        }
+        System.out.print(s);
+    }
+}</pre>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 9</p>
+<p><b>해설</b> — 인덱스가 짝수(0,2,4)인 원소: a[0]=1, a[2]=3, a[4]=5 → 1+3+5 = 9. <b>값이 아니라 인덱스</b>가 짝수임에 주의.</p>
+<p><b>오답 노트</b> — 6으로 적으면 '값이 짝수'(2,4)를 더한 실수. 조건이 <code>i%2</code>인지 <code>a[i]%2</code>인지 항상 구분하라.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U8-8] Python · 슬라이싱</span>
+<pre>s = "INFORMATION"
+print(s[2:6])
+print(s[::-1][:3])</pre>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답:<br>FORM<br>NOI</p>
+<p><b>해설</b> — 인덱스: I(0)N(1)F(2)O(3)R(4)M(5)A(6)... <code>s[2:6]</code>은 2~5 → "FORM"(6 미포함). <code>s[::-1]</code>은 뒤집기 "NOITAMROFNI", 그 앞 3글자 → "NOI".</p>
+<p><b>같이 알기</b> — 슬라이싱 <code>[start:stop:step]</code>, stop은 항상 미포함. step에 -1이면 역순.</p>
+<p><b>오답 노트</b> — "FORMA"로 적으면 stop(6)을 포함한 실수. 파이썬 슬라이싱은 <b>stop 직전까지</b>만 가져온다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U8-9] Python · 리스트/딕셔너리</span>
+<pre>a = [1, 2, 3, 4, 5]
+a = [x*2 for x in a if x % 2 == 1]
+print(a)
+print(sum(a))</pre>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답:<br>[2, 6, 10]<br>18</p>
+<p><b>해설</b> — 리스트 컴프리헨션: 홀수(1,3,5)만 골라 ×2 → [2,6,10]. 합 = 2+6+10 = 18.</p>
+<p><b>같이 알기</b> — <code>[식 for 변수 in 리스트 if 조건]</code> 구조. 조건이 먼저 걸러지고 식이 적용된다.</p>
+<p><b>오답 노트</b> — [2,4,6,8,10]으로 적으면 if 조건(홀수만)을 빠뜨린 것.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U8-10] Python · 딕셔너리 카운트</span>
+<pre>text = "banana"
+d = {}
+for c in text:
+    d[c] = d.get(c, 0) + 1
+print(d)</pre>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: {'b': 1, 'a': 3, 'n': 2}</p>
+<p><b>해설</b> — 글자 빈도 세기. <code>get(c,0)</code>은 키가 없으면 0 반환. b:1, a:3(banana에 a 3개), n:2. 파이썬 3.7+는 <b>삽입 순서 유지</b>라 b,a,n 순.</p>
+<p><b>같이 알기</b> — <code>dict.get(key, default)</code>는 KeyError 없이 기본값 처리에 유용. 빈도 카운트 패턴으로 자주 출제.</p>
+</div></details></div>
+</section>
+<!-- ============ U9 ============ -->
+<section id="u9">
+<h2 class="sec">U9. 운영체제 · 네트워크 (응용SW 기초기술)</h2>
+<h3>1) 프로세스 &amp; 스케줄링</h3>
+<ul>
+<li><b>비선점</b>: FCFS, SJF, HRN, 우선순위. <b>선점</b>: RR(라운드로빈), SRT, 다단계큐.</li>
+<li><b>HRN 우선순위</b> = (대기시간 + 서비스시간) / 서비스시간. 값이 클수록 우선.</li>
+<li><b>교착상태(Deadlock) 4조건</b>: 상호배제, 점유와 대기, 비선점, 환형대기. <b>예방·회피(은행원알고리즘)·발견·회복</b>.</li>
+</ul>
+<h3>2) 메모리 관리</h3>
+<ul>
+<li><b>페이징</b>: 고정 크기 분할(내부단편화). <b>세그먼테이션</b>: 가변 크기(외부단편화).</li>
+<li><b>교체 알고리즘</b>: FIFO, LRU(최근 최소 사용), LFU(최소 빈도), OPT(최적).</li>
+<li><b>지역성(Locality)</b>: 시간 지역성, 공간 지역성. <b>워킹셋</b>: 자주 참조하는 페이지 집합.</li>
+</ul>
+<h3>3) OSI 7계층 (필수 암기)</h3>
+<table>
+<thead><tr><th>계층</th><th>이름</th><th>대표 프로토콜/장비</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>응용(Application)</td><td>HTTP, FTP, SMTP, DNS</td></tr>
+<tr><td>6</td><td>표현(Presentation)</td><td>암호화·압축·인코딩</td></tr>
+<tr><td>5</td><td>세션(Session)</td><td>연결 설정/관리</td></tr>
+<tr><td>4</td><td>전송(Transport)</td><td>TCP, UDP / 포트</td></tr>
+<tr><td>3</td><td>네트워크(Network)</td><td>IP, ICMP, ARP / 라우터</td></tr>
+<tr><td>2</td><td>데이터링크(Data Link)</td><td>MAC, 이더넷 / 스위치·브리지</td></tr>
+<tr><td>1</td><td>물리(Physical)</td><td>비트 전송 / 리피터·허브</td></tr>
+</tbody>
+</table>
+<div class="card note">암기: <b>아·표·세·전·네·데·물</b>(7→1). TCP=신뢰성·연결형(3-way handshake), UDP=비연결·고속.</div>
+<h3>4) IP 주소 &amp; 서브넷</h3>
+<ul>
+<li><b>클래스</b>: A(0~127), B(128~191), C(192~223). <b>IPv4 32비트, IPv6 128비트</b>.</li>
+<li><b>서브넷</b>: <code>/24</code>=255.255.255.0, 호스트 수 = 2^(32-prefix) − 2.</li>
+</ul>
+
+<h4 class="lbl">▣ U9 연습문제</h4>
+<div class="q"><span class="qno">[U9-1] 단답</span>
+<p>OSI 7계층 중 IP 주소를 기반으로 경로를 설정(라우팅)하며 라우터가 동작하는 계층은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 네트워크 계층(Network Layer, 3계층)</p>
+<p><b>해설</b> — IP·라우팅·라우터는 3계층. 데이터 단위는 패킷(Packet).</p>
+<p><b>오답 노트</b> — '전송 계층(4)'은 TCP/UDP·포트·종단간 신뢰성을 담당하므로 라우팅(IP)과 구분. '데이터링크(2)'는 MAC 주소·스위치이므로 오답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U9-2] 단답</span>
+<p>교착상태 발생의 4가지 필요조건을 모두 쓰시오.</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 상호배제, 점유와 대기, 비선점, 환형대기</p>
+<p><b>해설</b> — 네 조건이 <b>동시에</b> 성립해야 교착 발생. 하나라도 깨면 예방 가능. 환형대기(원형 대기)는 자원 점유가 원형 고리를 이룸.</p>
+<p><b>같이 알기</b> — 회피 기법으로 <b>은행원 알고리즘(Banker's)</b>이 단골 출제.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U9-3] 계산(LRU)</span>
+<p>페이지 참조열 7 0 1 2 0 3 0 4, 프레임 3개, <b>LRU</b> 교체 시 총 페이지 폴트(부재) 횟수는?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 6회</p>
+<p><b>해설</b> — 추적: 7(폴트)→0(폴트)→1(폴트)[7,0,1] → 2(폴트, 7제거)[0,1,2] → 0(히트)[1,2,0] → 3(폴트, 1제거)[2,0,3] → 0(히트)[2,3,0] → 4(폴트, 2제거)[3,0,4]. 폴트는 7,0,1,2,3,4 → <b>6회</b>.</p>
+<p><b>같이 알기</b> — LRU는 '가장 오래 사용 안 된' 페이지 교체. 매 참조 시 사용 순서를 갱신하며 추적하면 정확.</p>
+<p><b>오답 노트</b> — 0과 0에서 히트를 폴트로 세면 8회가 되는 실수. 이미 프레임에 있는 페이지는 폴트가 아니다.</p>
+</div></details></div>
+</section>
+
+<!-- ============ U10 ============ -->
+<section id="u10">
+<h2 class="sec">U10. 소프트웨어 개발 보안 구축 <span class="pill p-hi">상</span></h2>
+<h3>1) 암호화 알고리즘 (최빈출)</h3>
+<table>
+<thead><tr><th>구분</th><th>설명</th><th>알고리즘</th></tr></thead>
+<tbody>
+<tr><td><b>대칭키</b>(비밀키)</td><td>암·복호화 키 동일, 빠름, 키분배 문제</td><td>DES, 3DES, AES, SEED, ARIA, IDEA, RC4</td></tr>
+<tr><td><b>비대칭키</b>(공개키)</td><td>공개키·개인키 쌍, 키분배 용이, 느림</td><td>RSA, ECC, 디피-헬만, ElGamal</td></tr>
+<tr><td><b>해시</b>(단방향)</td><td>복호화 불가, 무결성 검증</td><td>SHA, MD5, HAS-160</td></tr>
+</tbody>
+</table>
+<div class="card note"><b>블록 vs 스트림</b>: 블록 암호(DES,AES,SEED)는 일정 크기 블록 단위, 스트림 암호(RC4,LFSR)는 비트/바이트 단위. <b>전자서명</b>은 개인키로 서명·공개키로 검증.</div>
+
+<h3>2) 주요 공격 기법</h3>
+<ul>
+<li><b>SQL Injection</b>: 입력값에 SQL 삽입 → 인증우회·DB 유출. 방어: 입력검증·PreparedStatement.</li>
+<li><b>XSS</b>: 악성 스크립트 삽입 → 사용자 브라우저 실행. 방어: 입력/출력 필터링.</li>
+<li><b>CSRF</b>: 사용자 권한 도용해 위조 요청. 방어: 토큰(CSRF Token).</li>
+<li><b>DoS/DDoS</b>: 과부하로 서비스 마비. <b>스미싱·파밍·피싱</b>: 사회공학 사기.</li>
+<li><b>스니핑</b>(엿보기/도청) vs <b>스푸핑</b>(위조/속임). <b>랜섬웨어</b>: 파일 암호화 후 금전 요구.</li>
+</ul>
+<h3>3) 보안 솔루션 &amp; 접근통제</h3>
+<ul>
+<li><b>방화벽</b>(내·외부 경계), <b>IDS</b>(침입탐지), <b>IPS</b>(침입방지), <b>VPN</b>(가상사설망), <b>DMZ</b>.</li>
+<li><b>접근통제</b>: DAC(임의·소유자기반), MAC(강제·보안등급), RBAC(역할기반).</li>
+<li><b>인증 요소</b>: 지식(PW), 소유(OTP), 생체(지문), 행위.</li>
+</ul>
+
+<h4 class="lbl">▣ U10 연습문제</h4>
+<div class="q"><span class="qno">[U10-1] 단답</span>
+<p>암·복호화에 <b>동일한 키</b>를 사용하여 속도가 빠르지만 키 분배가 어려운 암호화 방식과, 그 대표 알고리즘 2개를 쓰시오.</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 대칭키(비밀키) 암호화 — 예: AES, DES (SEED, ARIA도 가능)</p>
+<p><b>해설</b> — 같은 키 사용=대칭키. 빠르지만 통신 당사자 수가 늘면 키 관리(n(n-1)/2)가 폭증한다.</p>
+<p><b>오답 노트</b> — RSA·ECC는 <b>비대칭키</b>(공개키/개인키 쌍)이므로 '동일 키' 조건에 위배. SHA·MD5는 <b>해시</b>(복호화 불가)라 암호화 방식이 아니므로 오답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U10-2] 단답</span>
+<p>웹 애플리케이션에서 사용자 입력값을 검증하지 않아, 악의적 SQL 구문이 실행되어 인증을 우회하거나 데이터를 탈취당하는 공격은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: SQL 삽입(SQL Injection)</p>
+<p><b>해설</b> — <code>' OR '1'='1</code> 같은 입력으로 WHERE 조건을 항상 참으로 만들어 우회. 방어는 입력 검증과 <b>PreparedStatement(매개변수화 쿼리)</b>.</p>
+<p><b>오답 노트</b> — 'XSS'는 스크립트를 삽입해 <b>다른 사용자 브라우저</b>에서 실행시키는 공격이라 DB 조작인 SQL Injection과 다르다. 'CSRF'는 인증된 사용자의 권한을 도용한 위조 요청이라 오답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U10-3] 단답</span>
+<p>네트워크상의 패킷을 몰래 가로채어 <b>도청</b>하는 소극적 공격을 ( ① ), IP·MAC 등을 <b>위조</b>하여 신분을 속이는 공격을 ( ② )라 한다.</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: ① 스니핑(Sniffing) ② 스푸핑(Spoofing)</p>
+<p><b>해설</b> — Sniffing은 '엿보기/도청'(소극적), Spoofing은 '속이기/위조'(능동적). 발음 첫 글자 — sni<b>ff</b>(엿봄), spoo<b>f</b>(속임)로 구분.</p>
+<p><b>오답 노트</b> — 둘을 바꿔 쓰면 감점. '스니핑=수동적 도청, 스푸핑=위장'이라는 핵심 차이를 기억.</p>
+</div></details></div>
+</section>
+<!-- ============ U11 ============ -->
+<section id="u11">
+<h2 class="sec">U11. 제품 SW 패키징 · 형상관리 · 신기술 용어</h2>
+<h3>1) 패키징 &amp; 배포</h3>
+<ul>
+<li><b>패키징</b>: <b>사용자 중심</b>으로 모듈을 빌드·배포 단위로 묶음. DRM으로 저작권 보호.</li>
+<li><b>릴리즈 노트</b>: 변경사항·버그수정·신규기능을 문서화.</li>
+</ul>
+<h3>2) 형상관리(SCM)</h3>
+<ul>
+<li><b>활동</b>: 형상식별 → 형상통제(변경관리) → 형상감사 → 형상기록(상태보고).</li>
+<li><b>버전관리 도구</b>: Git(분산), SVN(중앙집중), CVS. <b>Git 명령</b>: commit, push, pull, branch, merge.</li>
+<li><b>베이스라인(Baseline)</b>: 정식 검토·합의된 기준 형상.</li>
+</ul>
+<h3>3) 신기술 용어 빈출 50선(요약)</h3>
+<div class="card">
+<p><b>클라우드/인프라</b>: 도커(Docker, 컨테이너), 쿠버네티스, IaaS·PaaS·SaaS, 베어메탈, 가상화(하이퍼바이저), 서버리스.</p>
+<p><b>데이터/AI</b>: 데이터 마이닝, 데이터 웨어하우스, 데이터 마트, 데이터 레이크, OLAP, 머신러닝/딥러닝, 빅데이터(3V: Volume·Velocity·Variety), 하둡, 맵리듀스, 텐서플로.</p>
+<p><b>네트워크/신기술</b>: 블록체인, SDN(소프트웨어정의네트워크), NFV, 메시네트워크, 5G, IoT, 엣지컴퓨팅, 디지털트윈, 메타버스.</p>
+<p><b>SW/개발</b>: 마이크로서비스(MSA), DevOps, CI/CD, RPA(로봇프로세스자동화), 오픈소스, 로우코드, 그레이웨어, 리치 인터넷 애플리케이션(RIA).</p>
+<p><b>보안 신기술</b>: 제로트러스트, 양자암호, 핀테크, 허니팟, OWASP, 디지털포렌식, APT(지능형지속위협), 타이포스쿼팅.</p>
+</div>
+
+<h4 class="lbl">▣ U11 연습문제</h4>
+<div class="q"><span class="qno">[U11-1] 단답</span>
+<p>애플리케이션을 OS 수준에서 격리된 가벼운 실행 환경에 패키징하여 어디서나 동일하게 실행하게 해 주는 <b>컨테이너</b> 가상화 대표 오픈소스 플랫폼은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 도커(Docker)</p>
+<p><b>해설</b> — Docker는 컨테이너 기반 가상화로 OS 커널을 공유해 VM보다 가볍고 빠르다. 다수 컨테이너 오케스트레이션은 쿠버네티스(K8s).</p>
+<p><b>오답 노트</b> — 'VMware/하이퍼바이저'는 게스트 OS 전체를 띄우는 <b>전가상화</b>라서 컨테이너(OS커널 공유)와 구분된다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U11-2] 단답</span>
+<p>분산 환경에서 소스 코드의 변경 이력을 관리하는 <b>분산 버전관리 시스템</b>으로, commit·push·pull·branch·merge 명령을 사용하는 도구는?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: Git</p>
+<p><b>해설</b> — Git은 각 개발자가 전체 저장소 복제본을 갖는 분산 방식. 중앙 저장소가 죽어도 로컬에서 작업 가능.</p>
+<p><b>오답 노트</b> — 'SVN(Subversion)·CVS'는 <b>중앙집중식</b>이라 '분산' 조건에 맞지 않는다. 형상관리 도구라는 점은 같지만 구조가 다르다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[U11-3] 단답</span>
+<p>대량의 데이터에서 통계·패턴·규칙 등 유용한 지식을 발견하는 기법으로, 연관규칙·분류·군집 분석 등을 포함하는 것은?</p>
+<details class="ans"><summary>정답·해설 보기</summary><div class="body">
+<p class="answer-key">정답: 데이터 마이닝(Data Mining)</p>
+<p><b>해설</b> — 데이터 마이닝은 대용량 데이터에서 숨은 패턴·관계를 추출. 장바구니 분석(연관규칙)이 대표 예.</p>
+<p><b>오답 노트</b> — '데이터 웨어하우스'는 분석용 데이터를 <b>통합·저장</b>하는 저장소이고, 마이닝은 그 데이터에서 <b>지식을 추출</b>하는 행위라 역할이 다르다.</p>
+</div></details></div>
+</section>
+<!-- ============ EXAM ============ -->
+<section id="exam">
+<h2 class="sec">③ 기출 복원 모의고사 (20문항 · 실전형)</h2>
+<div class="card warnbox"><b>실전처럼 풀어보세요.</b> 각 5점, 총 100점, 60점 이상 합격. 권장 시간 90분. 실제 기출 출제 유형(코드 출력값·SQL·단답·계산)을 반영한 복원 문제입니다. 답은 ▶ 클릭으로 확인.</div>
+
+<div class="q"><span class="qno">[문제 1] C 출력 — 포인터 스왑</span>
+<pre>#include &lt;stdio.h&gt;
+int main(){
+    int a = 10, b = 20;
+    int *pa = &amp;a, *pb = &amp;b;
+    int t = *pa; *pa = *pb; *pb = t;
+    printf("%d %d", a, b);
+    return 0;
+}</pre>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 20 10</p>
+<p><b>해설</b> — 포인터로 두 변수의 값을 교환(swap). t에 *pa(=10) 저장 후 *pa에 *pb(=20), *pb에 t(=10). 결과 a=20, b=10.</p>
+<p><b>오답 노트</b> — 10 20으로 적으면 swap이 안 됐다고 본 것. 포인터가 가리키는 실제 변수가 바뀐다는 점을 추적하라.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 2] C 출력 — 자릿수 뒤집기</span>
+<pre>#include &lt;stdio.h&gt;
+int main(){
+    int n = 1234, rev = 0;
+    while(n &gt; 0){
+        rev = rev * 10 + n % 10;
+        n = n / 10;
+    }
+    printf("%d", rev);
+    return 0;
+}</pre>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 4321</p>
+<p><b>해설</b> — <code>n%10</code>으로 끝자리를 떼어 rev에 누적: 4 → 43 → 432 → 4321. <code>n/=10</code>로 자리를 줄인다.</p>
+<p><b>같이 알기</b> — 이 패턴(자릿수 분해)은 회문 판별·자릿수 합에도 그대로 쓰인다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 3] C 출력 — 중첩 반복</span>
+<pre>int x = 0;
+for(int i = 1; i &lt;= 4; i++)
+    for(int j = 1; j &lt;= i; j++)
+        x++;
+// printf("%d", x);</pre>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 10</p>
+<p><b>해설</b> — 내부 루프 실행 횟수가 i와 같으므로 1+2+3+4 = 10.</p>
+<p><b>오답 노트</b> — 16으로 적으면 4×4로 오해. 안쪽 조건이 <code>j&lt;=i</code>(가변)임을 놓치지 말 것.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 4] Java 출력 — static 변수</span>
+<pre>class Cnt {
+    static int c = 0;
+    Cnt(){ c++; }
+}
+public class Main {
+    public static void main(String[] a){
+        new Cnt(); new Cnt(); new Cnt();
+        System.out.print(Cnt.c);
+    }
+}</pre>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 3</p>
+<p><b>해설</b> — <code>static</code> 변수는 클래스당 하나로 모든 인스턴스가 공유. 객체 3개 생성 → 생성자 3번 호출 → c=3.</p>
+<p><b>오답 노트</b> — 1로 적으면 인스턴스마다 c가 따로 있다고 오해. static은 객체별이 아니라 <b>클래스 공용</b>임을 기억.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 5] Java 출력 — String 비교</span>
+<pre>String s1 = "abc";
+String s2 = "abc";
+String s3 = new String("abc");
+System.out.print((s1==s2) + " " + (s1==s3) + " " + s1.equals(s3));</pre>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: true false true</p>
+<p><b>해설</b> — 리터럴 s1, s2는 <b>String Pool</b>의 같은 객체 → <code>==</code> true. <code>new</code>로 만든 s3는 힙의 새 객체 → <code>s1==s3</code> false. 값 비교 <code>.equals()</code>는 내용이 같으므로 true.</p>
+<p><b>오답 노트</b> — 세 번째도 false로 적으면 == 와 equals 차이를 혼동. 문자열 값 비교는 반드시 <code>.equals()</code>.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 6] Python 출력 — 집합 연산</span>
+<pre>a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print(a &amp; b)
+print(a - b)</pre>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답:<br>{3, 4}<br>{1, 2}</p>
+<p><b>해설</b> — <code>&amp;</code> 교집합 = 공통 원소 {3,4}. <code>-</code> 차집합 = a에만 있는 {1,2}. (<code>|</code> 합집합, <code>^</code> 대칭차).</p>
+<p><b>같이 알기</b> — 집합은 중복 없음·순서 없음. 출력 순서는 구현에 따라 다를 수 있으나 시험은 원소 집합만 맞으면 정답.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 7] Python 출력 — 팩토리얼 반복</span>
+<pre>n = 5
+r = 1
+for i in range(1, n+1):
+    r *= i
+print(r)</pre>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 120</p>
+<p><b>해설</b> — <code>range(1,6)</code> = 1~5. r = 1·2·3·4·5 = 120 (5!).</p>
+<p><b>오답 노트</b> — <code>range(1,n)</code>으로 착각하면 24(4!). range의 끝값은 <b>미포함</b>이므로 n+1을 줘야 n까지 곱한다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 8] SQL 작성 — 그룹 집계</span>
+<p>주문(ORDERS) 테이블에서 고객ID(CID)별 주문 건수를 구하되, 건수가 2건 이상인 고객만 조회하시오. (컬럼: CID, 건수)</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답:</p>
+<pre><span class="kw">SELECT</span> CID, <span class="nm">COUNT</span>(*) <span class="kw">AS</span> 건수
+<span class="kw">FROM</span> ORDERS
+<span class="kw">GROUP BY</span> CID
+<span class="kw">HAVING</span> <span class="nm">COUNT</span>(*) &gt;= <span class="nm">2</span>;</pre>
+<p><b>해설</b> — 그룹별 조건은 <code>WHERE</code>가 아니라 <code>HAVING</code>으로 건다. 집계함수 조건은 항상 HAVING.</p>
+<p><b>오답 노트</b> — <code>WHERE COUNT(*)&gt;=2</code>는 오류. WHERE는 그룹화 전 개별 행 조건, 집계 결과 조건은 HAVING이다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 9] 단답 — 정규화</span>
+<p>릴레이션의 모든 결정자(Determinant)가 후보키가 되도록 하여, 제3정규형에서도 남는 이상을 제거한 정규형은?</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: BCNF (보이스-코드 정규형)</p>
+<p><b>해설</b> — BCNF는 "모든 결정자가 후보키"인 강한 3NF. 3NF를 만족해도 결정자가 후보키가 아니면 이상이 남을 수 있어 BCNF로 분해.</p>
+<p><b>오답 노트</b> — 3NF는 '이행적 종속 제거'까지만이라 결정자 조건을 보장하지 못한다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 10] 단답 — 트랜잭션</span>
+<p>트랜잭션의 4가지 특성(ACID)을 모두 쓰시오.</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 원자성(Atomicity), 일관성(Consistency), 격리성/독립성(Isolation), 지속성(Durability)</p>
+<p><b>해설</b> — All or Nothing(원자성), 일관 상태 유지(일관성), 동시 트랜잭션 간섭 차단(격리성), 완료 결과 영구 반영(지속성).</p>
+<p><b>같이 알기</b> — 격리성 보장을 위해 로킹(Locking)·2단계 로킹(2PL)을 사용.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 11] 단답 — 디자인 패턴</span>
+<p>한 객체의 상태가 변하면 그 객체에 의존하는 다른 객체들에게 <b>자동으로 통지</b>되어 갱신되는 행위 패턴은?</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 옵서버(Observer) 패턴</p>
+<p><b>해설</b> — 발행-구독(Publish-Subscribe) 구조. 주체(Subject)의 변화를 구독자(Observer)들이 통지받는다. 이벤트 처리·MVC에 활용.</p>
+<p><b>오답 노트</b> — '중재자(Mediator)'는 객체 간 직접 통신을 중앙에서 중개하는 패턴이라 '자동 통지'와 다르다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 12] 단답 — 보안</span>
+<p>정상적으로 보이는 다량의 요청을 여러 분산된 좀비 PC에서 동시에 보내 서버 자원을 고갈시키는 공격은?</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: DDoS (분산 서비스 거부 공격)</p>
+<p><b>해설</b> — 다수의 감염 PC(좀비/봇넷)를 동원한 분산형 DoS. 단일 출처면 DoS, 분산형이면 DDoS.</p>
+<p><b>오답 노트</b> — 'APT'는 특정 표적을 장기간 은밀히 공격하는 지능형 지속 위협이라 자원 고갈형(DDoS)과 목적이 다르다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 13] 단답 — 네트워크</span>
+<p>IP 주소를 MAC 주소로 변환하는 프로토콜과, 그 반대로 MAC을 IP로 변환하는 프로토콜을 각각 쓰시오.</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: ARP (IP→MAC), RARP (MAC→IP)</p>
+<p><b>해설</b> — ARP는 같은 네트워크에서 목적지 IP의 하드웨어 주소를 알아낸다. RARP는 그 역(주로 디스크리스 단말이 자기 IP를 얻을 때).</p>
+<p><b>오답 노트</b> — 'ICMP'는 오류·상태 메시지(ping)용이라 주소 변환과 무관. 'DNS'는 도메인↔IP 변환이라 다르다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 14] 단답 — 테스트</span>
+<p>블랙박스 테스트 기법 중, 입력 도메인을 유효/무효 구간으로 나누어 각 구간의 대표값으로 테스트하는 기법은?</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 동치 분할(동등 분할, Equivalence Partitioning)</p>
+<p><b>해설</b> — 같은 결과가 기대되는 입력들을 한 그룹(동치류)으로 묶고 대표값만 시험해 효율을 높인다.</p>
+<p><b>같이 알기</b> — 경계값 분석(Boundary Value)은 구간의 <b>경계(최소/최대±1)</b>를 집중 시험하는 보완 기법. 둘은 짝으로 출제된다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 15] 단답 — 운영체제</span>
+<p>비선점 스케줄링 중, (대기시간+서비스시간)/서비스시간 으로 우선순위를 계산하여 짧은 작업과 오래 기다린 작업을 함께 배려하는 기법은?</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: HRN (Highest Response-ratio Next)</p>
+<p><b>해설</b> — 응답비율이 높을수록 우선. 서비스시간이 짧거나 대기가 길수록 우선순위↑ → SJF의 기아(starvation) 문제를 완화.</p>
+<p><b>오답 노트</b> — 'SJF'는 서비스시간만 보므로 긴 작업이 무한 대기할 수 있다. HRN은 대기시간을 분자에 넣어 이를 보정.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 16] 단답 — 객체지향</span>
+<p>응집도 중 가장 <b>바람직한(강한)</b> 것으로, 모듈 내 모든 요소가 단일 기능 수행에 기여하는 응집도는?</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 기능적 응집도(Functional Cohesion)</p>
+<p><b>해설</b> — 응집도 강→약: 기능적&gt;순차적&gt;교환적&gt;절차적&gt;시간적&gt;논리적&gt;우연적. 가장 강한 것이 기능적.</p>
+<p><b>오답 노트</b> — '우연적 응집도'는 아무 관련 없는 요소가 모인 가장 나쁜 응집도라 정반대.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 17] 단답 — UML</span>
+<p>시스템과 사용자(액터)의 상호작용을 기능 단위로 표현하여 요구사항 분석에 사용하는 UML 다이어그램은?</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 유스케이스(Use Case) 다이어그램</p>
+<p><b>해설</b> — 액터와 유스케이스(타원), 관계(include/extend/일반화)로 표현. 요구분석 단계의 대표 산출물.</p>
+<p><b>오답 노트</b> — 'include'는 항상 포함되는 공통기능, 'extend'는 선택적 확장. 둘의 방향을 혼동하지 말 것.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 18] 단답 — 디자인패턴 분류</span>
+<p>GoF 디자인 패턴의 3가지 분류를 모두 쓰시오.</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 생성(Creational), 구조(Structural), 행위(Behavioral) 패턴</p>
+<p><b>해설</b> — 생성(객체 생성, 5개), 구조(클래스/객체 합성, 7개), 행위(객체 간 책임·상호작용, 11개) = 총 23개.</p>
+<p><b>같이 알기</b> — 생성: 싱글톤·팩토리메서드 / 구조: 어댑터·프록시 / 행위: 옵서버·전략 을 한 개씩 짝지어 외우면 분류 문제에 강해진다.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 19] Python 출력 — 문자열 메서드</span>
+<pre>s = "abracadabra"
+print(s.count("a"))
+print(s.replace("a", "*"))</pre>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답:<br>5<br>*br*c*d*br*</p>
+<p><b>해설</b> — <code>count("a")</code>는 'a' 등장 횟수 5. <code>replace("a","*")</code>는 모든 'a'를 '*'로 치환.</p>
+<p><b>같이 알기</b> — replace는 <b>원본을 바꾸지 않고</b> 새 문자열을 반환(파이썬 문자열은 불변). split/join/strip도 단골.</p>
+</div></details></div>
+
+<div class="q"><span class="qno">[문제 20] 단답 — 신기술</span>
+<p>거래 정보를 블록에 담아 체인처럼 연결하고, P2P 분산 네트워크의 모든 참여자가 동일 장부를 공유·검증하여 위변조를 방지하는 기술은?</p>
+<details class="ans"><summary>정답·해설</summary><div class="body">
+<p class="answer-key">정답: 블록체인(Blockchain)</p>
+<p><b>해설</b> — 분산원장(Distributed Ledger) 기술. 각 블록은 이전 블록의 해시를 포함해 사슬을 이루므로 한 블록을 위조하려면 이후 전부를 바꿔야 해 사실상 불가능.</p>
+<p><b>오답 노트</b> — '디지털트윈'은 현실 객체의 가상 복제 모델이라 분산원장과 무관. 키워드 '분산 장부·블록·체인'이면 블록체인.</p>
+</div></details></div>
+
+<div class="card tip"><b>채점</b> — 20문항 × 5점. 60점(12문항) 이상이면 합격선. 틀린 문항은 해당 단원(U#) 이론으로 돌아가 복습하세요.</div>
+</section>
+<!-- ============ CHEAT ============ -->
+<section id="cheat">
+<h2 class="sec">④ 막판 암기 치트시트 (시험 직전 1시간)</h2>
+
+<h3>암기 두문자</h3>
+<table>
+<thead><tr><th>주제</th><th>암기</th></tr></thead>
+<tbody>
+<tr><td>정규화 순서</td><td><b>도·부·이·결·다·조</b> (도메인1NF→부분2NF→이행3NF→결정자BCNF→다치4NF→조인5NF)</td></tr>
+<tr><td>OSI 7→1</td><td><b>아·표·세·전·네·데·물</b> (응용·표현·세션·전송·네트워크·데이터링크·물리)</td></tr>
+<tr><td>트랜잭션</td><td><b>ACID</b> = 원자·일관·격리·지속</td></tr>
+<tr><td>교착 4조건</td><td>상호배제·점유와대기·비선점·환형대기</td></tr>
+<tr><td>응집도 강→약</td><td>기능&gt;순차&gt;교환&gt;절차&gt;시간&gt;논리&gt;우연</td></tr>
+<tr><td>결합도 약→강</td><td>자료&lt;스탬프&lt;제어&lt;외부&lt;공통&lt;내용</td></tr>
+<tr><td>애자일 가치</td><td>개인&상호작용·작동SW·고객협력·변화대응</td></tr>
+<tr><td>SOLID</td><td>단일책임·개방폐쇄·리스코프·인터페이스분리·의존역전</td></tr>
+</tbody>
+</table>
+
+<h3>암호화 한눈 정리</h3>
+<table>
+<thead><tr><th>대칭키</th><th>비대칭키</th><th>해시(단방향)</th></tr></thead>
+<tbody>
+<tr><td>DES, 3DES, AES, SEED, ARIA, IDEA, RC4</td><td>RSA, ECC, 디피-헬만, ElGamal</td><td>SHA, MD5, HAS-160</td></tr>
+<tr><td>빠름·키분배 어려움</td><td>느림·키분배 쉬움</td><td>복호화 불가·무결성</td></tr>
+</tbody>
+</table>
+
+<h3>프로그래밍 실수 방지 체크</h3>
+<ul>
+<li>C: <code>int/int</code>는 항상 정수(<code>7/2=3</code>). 실수 원하면 <code>7.0/2</code>.</li>
+<li>C: <code>a++</code>(옛값 사용 후 증가) vs <code>++a</code>(증가 후 사용).</li>
+<li>C: <code>*(p+i)==p[i]==arr[i]</code>. 괄호 위치로 의미 달라짐.</li>
+<li>Java: 문자열 값 비교는 <code>.equals()</code>, <code>==</code>는 주소.</li>
+<li>Java: 오버라이딩 메서드는 <b>실제 객체 타입</b>으로 호출(동적 바인딩).</li>
+<li>Python: 슬라이싱 <code>[a:b]</code>는 b 미포함, <code>[::-1]</code> 역순, 음수 인덱스 가능.</li>
+<li>Python: <code>//</code> 몫, <code>%</code> 나머지, <code>/</code> 실수, <code>range(a,b)</code>는 b 미포함.</li>
+<li>공통: 배열 인덱스는 <b>0부터</b>. 'i가 짝수'와 'arr[i]가 짝수'를 구분.</li>
+</ul>
+
+<h3>SQL 핵심 구문</h3>
+<pre><span class="cm">-- 그룹 집계 + 조건</span>
+<span class="kw">SELECT</span> 부서, <span class="nm">COUNT</span>(*) <span class="kw">FROM</span> 사원 <span class="kw">GROUP BY</span> 부서 <span class="kw">HAVING</span> <span class="nm">COUNT</span>(*) &gt;= <span class="nm">3</span>;
+<span class="cm">-- 조인</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> A <span class="kw">JOIN</span> B <span class="kw">ON</span> A.id = B.aid;
+<span class="cm">-- DDL/DML/DCL</span>
+<span class="kw">CREATE/ALTER/DROP/TRUNCATE</span>  |  <span class="kw">SELECT/INSERT/UPDATE/DELETE</span>  |  <span class="kw">GRANT/REVOKE/COMMIT/ROLLBACK</span></pre>
+
+<div class="card tip"><b>마지막 당부</b> — 모르는 단답은 비우지 말고 키워드라도 적으세요(부분점수 가능 문항 존재). 프로그래밍은 반드시 변수표를 그려 한 줄씩 추적. 시간이 부족하면 배점 큰 프로그래밍·SQL부터 확보하세요. 합격을 응원합니다! 🎯</div>
+
+<hr>
+<p class="badge">본 자료는 학습용 복원·정리 자료입니다. 실제 기출 원문과 최신 가답안은 시나공·에듀온 등에서 회차별로 확인하세요.</p>
+<p class="badge">출처(트렌드 분석 참고):
+<a href="https://namu.wiki/w/%EC%A0%95%EB%B3%B4%EC%B2%98%EB%A6%AC%EA%B8%B0%EC%82%AC/%EC%B6%9C%EC%A0%9C%EA%B2%BD%ED%96%A5" target="_blank">나무위키-출제경향</a> ·
+<a href="https://www.sinagong.co.kr/pds/001001002/past-exams" target="_blank">시나공 기출</a> ·
+<a href="https://eduon.com/info/information/info_previous_test/?oa=%EA%B8%B0%EC%82%AC&ob=%EC%8B%A4%EA%B8%B0" target="_blank">에듀온 기출복원/가답안</a>
+</p>
+</section>
+
+
+
+
+
+
+
+
+
+
+</main></div>
+<a href="#" class="top">↑</a>
+<script>
+const links=[...document.querySelectorAll('nav.side a[href^="#"]')];
+const map=links.map(a=>({a,el:document.querySelector(a.getAttribute('href'))})).filter(x=>x.el);
+function onScroll(){let cur=null;for(const m of map){if(m.el.getBoundingClientRect().top<140)cur=m;}links.forEach(a=>a.classList.remove('active'));if(cur)cur.a.classList.add('active');}
+document.addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>
